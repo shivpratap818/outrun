@@ -9,9 +9,23 @@ type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<Row[
 let client: Sql | null = null;
 let ready: Promise<void> | null = null;
 
+/**
+ * Finds the Postgres connection string. Vercel's Neon integration may name it DATABASE_URL,
+ * POSTGRES_URL, or add a custom prefix (e.g. STORAGE_DATABASE_URL), so check all of those.
+ */
+export function databaseUrl(): string | undefined {
+  const env = process.env;
+  const direct = env.DATABASE_URL || env.POSTGRES_URL || env.POSTGRES_PRISMA_URL;
+  if (direct) return direct;
+  const key = Object.keys(env).find(
+    (k) => /(DATABASE_URL|POSTGRES_URL)$/.test(k) && !/(UNPOOLED|NON_POOLING|NO_SSL)/.test(k) && env[k]
+  );
+  return key ? env[key] : undefined;
+}
+
 export function sql(): Sql {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new ConfigError('DATABASE_URL is not set. Add a Neon Postgres database to this project.');
+  const url = databaseUrl();
+  if (!url) throw new ConfigError('DATABASE_URL is not set. Connect a Neon Postgres database to this project (Storage tab) and redeploy.');
   if (!client) {
     const raw = neon(url);
     client = (strings, ...values) => raw(strings, ...values) as unknown as Promise<Row[]>;
