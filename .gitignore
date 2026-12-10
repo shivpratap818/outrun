@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets & local config
+.env
+.env.*
+!.env.example
+frontend/certificates/
+*.pem
+
+# legacy local Express data (contains user emails + password hashes)
+backend/data/
+
+# Vercel
+.vercel/
+
+# editor / OS / tooling
+.claude/
+.DS_Store
+Thumbs.db
+
+# personal reference screenshots
+WhatsApp Image*.jpeg

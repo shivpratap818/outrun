@@ -1,0 +1,10 @@
+{
+  "name": "aura-run-workspace",
+  "private": true,
+  "description": "Running tracker with territory capture, OpenFreeMap and share templates (Next.js + Neon Postgres)",
+  "scripts": {
+    "install:frontend": "npm install --prefix frontend",
+    "dev": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend"
+  }
+}
