@@ -19,19 +19,19 @@ A phone-first, Share Aura-inspired running tracker built with **Next.js (App Rou
 - **Share templates**: 89 story-card templates (1080x1920) built from your run, with backgrounds, photo filters and fonts.
 
 ## Project layout
-- `frontend/` is the whole app: UI (`src/app`, `src/components`) and the API (`src/app/api/*`, `src/server/*`).
-- `backend/` is the original Express + JSON-file API. It is **no longer used**; it is kept only for reference.
+One Next.js app, one folder:
+- `src/app` pages and UI, `src/components`, `src/lib` (client helpers and the template engine)
+- `src/app/api/*` and `src/server/*` the API (auth, runs, territory) running as Next.js route handlers on Postgres
 
 ## Run locally
 1. Create a free Postgres database at [neon.tech](https://neon.tech) and copy its connection string.
-2. Create `frontend/.env.local` (see `frontend/.env.example`):
+2. Create `.env.local` (see `.env.example`):
    ```
    DATABASE_URL=postgresql://...
    AUTH_SECRET=<random string>
    ```
 3. Install and start:
    ```powershell
-   cd frontend
    npm install
    npm run dev
    ```
@@ -42,7 +42,7 @@ Browsers only allow location on **HTTPS** (or `localhost`). Options: `npm run de
 
 ## Deploy to Vercel
 1. Push this repo to GitHub.
-2. In Vercel: **Add New Project**, import the repo and set **Root Directory** to `frontend`.
+2. In Vercel: **Add New Project**, import the repo and leave **Root Directory** empty (the app is at the repo root).
 3. Add the database: **Storage -> Create -> Neon**, and connect it to the project (this sets `DATABASE_URL`).
 4. Add an environment variable `AUTH_SECRET` with a long random value.
 5. Deploy. Phone GPS works because Vercel serves HTTPS.
