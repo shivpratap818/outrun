@@ -17,9 +17,11 @@ export function databaseUrl(): string | undefined {
   const env = process.env;
   const direct = env.DATABASE_URL || env.POSTGRES_URL || env.POSTGRES_PRISMA_URL;
   if (direct) return direct;
-  const key = Object.keys(env).find(
-    (k) => /(DATABASE_URL|POSTGRES_URL)$/.test(k) && !/(UNPOOLED|NON_POOLING|NO_SSL)/.test(k) && env[k]
-  );
+  // Fall back to any variable (with any prefix) that holds a Postgres address; prefer pooled ones.
+  const isPg = (v: string | undefined) => !!v && /^postgres(ql)?:\/\//.test(v);
+  const keys = Object.keys(env).filter((k) => isPg(env[k]));
+  const pooled = keys.find((k) => !/(UNPOOLED|NON_POOLING|NO_SSL)/.test(k));
+  const key = pooled ?? keys[0];
   return key ? env[key] : undefined;
 }
 
