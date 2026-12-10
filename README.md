@@ -46,3 +46,4 @@ Browsers only allow location on **HTTPS** (or `localhost`). Options: `npm run de
 3. Add the database: **Storage -> Create -> Neon**, and connect it to the project (this sets `DATABASE_URL`).
 4. Add an environment variable `AUTH_SECRET` with a long random value.
 5. Deploy. Phone GPS works because Vercel serves HTTPS.
+"# jp" 
