@@ -2,7 +2,8 @@ import { neon } from '@neondatabase/serverless';
 import crypto from 'node:crypto';
 import { hashPassword } from './auth';
 
-export class ConfigError extends Error {}
+import { ConfigError } from './errors';
+export { ConfigError };
 
 export type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Sql = (strings: TemplateStringsArray, ...values: unknown[]) => Promise<Row[]>;

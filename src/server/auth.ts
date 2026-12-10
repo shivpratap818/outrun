@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { ConfigError } from './errors';
 
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
 
@@ -6,7 +7,7 @@ function secret(): string {
   const s = process.env.AUTH_SECRET;
   if (s) return s;
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('AUTH_SECRET is not set');
+    throw new ConfigError('AUTH_SECRET is not set. Add it under Vercel Settings > Environment Variables (Production) and redeploy.');
   }
   return 'aura-run-dev-secret-change-in-prod';
 }

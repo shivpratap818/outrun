@@ -31,7 +31,8 @@ export async function handle(fn: () => Promise<NextResponse>): Promise<NextRespo
   } catch (e) {
     if (e instanceof ConfigError) return fail(e.message, 503);
     console.error(e);
-    return fail('Something went wrong on the server.', 500);
+    const detail = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 300) : String(e).slice(0, 300);
+    return NextResponse.json({ error: `Server error - ${detail}` }, { status: 500 });
   }
 }
 
